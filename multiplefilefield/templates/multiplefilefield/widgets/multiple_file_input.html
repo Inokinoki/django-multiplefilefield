@@ -1,0 +1,11 @@
+<input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>
+{% if widget.files %}
+{{ widget.multiple_tip }}<br/> Count : {{ widget.count }}
+<ol>
+{% for file in widget.files %}
+<li> <a href="{{ file.url }}">{{ file }}</a> </li>
+{% endfor %}
+</ol>
+{% else %}
+{{ widget.multiple_tip }}
+{% endif %}
